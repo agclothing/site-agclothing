@@ -1,0 +1,74 @@
+# Painel da AG Clothing (Decap CMS)
+# No site publicado, o login é feito com a conta GitHub da marca (via Netlify).
+backend:
+  name: github
+  repo: agclothing/site-agclothing
+  branch: main
+  commit_messages:
+    update: "Painel: atualiza {{slug}}"
+    uploadMedia: "Painel: envia foto {{path}}"
+    deleteMedia: "Painel: remove foto {{path}}"
+
+# Modo de teste no computador (só vale em localhost): usa os arquivos locais (npx decap-server).
+local_backend: true
+
+locale: pt
+site_url: /
+display_url: /
+
+# Fotos enviadas pelo painel vão para esta pasta
+media_folder: imagens/produtos
+public_folder: imagens/produtos
+
+collections:
+  - name: catalogo
+    label: Catálogo
+    editor:
+      preview: false
+    files:
+      - name: produtos
+        label: Produtos da coleção
+        file: produtos.json
+        fields:
+          - label: Produtos
+            name: produtos
+            label_singular: Produto
+            widget: list
+            add_to_top: true
+            summary: "{{fields.nome}} · {{fields.categoria}} · R$ {{fields.preco}}"
+            fields:
+              - { label: Nome da peça, name: nome, widget: string }
+              - { label: Foto, name: foto, widget: image, required: false, choose_url: false,
+                  hint: "Foto em pé (formato 4:5, ex.: 1080×1350) fica melhor no site." }
+              - { label: Descrição, name: descricao, widget: text, required: false,
+                  hint: "Até 2 linhas aparecem no card. Ex.: tecido, modelagem, cor." }
+              - { label: Preço (R$), name: preco, widget: number, value_type: float, min: 0, step: 0.1 }
+              - label: Categoria
+                name: categoria
+                widget: select
+                options:
+                  - { label: Feminino, value: feminino }
+                  - { label: Masculino, value: masculino }
+                  - { label: Infantil, value: infantil }
+              - label: Tamanhos disponíveis
+                name: tamanhos
+                widget: list
+                label_singular: tamanho
+                field: { label: Tamanho, name: tamanho, widget: string }
+                hint: "Um tamanho por item, na ordem em que devem aparecer (ex.: P, M, G, GG)."
+              - label: Cores disponíveis
+                name: cores
+                widget: list
+                label_singular: cor
+                required: false
+                collapsed: true
+                summary: "{{fields.nome}}"
+                hint: "Só preencha se a peça tiver variação de cor. Vazio = o site não mostra opção de cor."
+                fields:
+                  - { label: Nome da cor, name: nome, widget: string, hint: "Ex.: Lilás, Off-white, Preto" }
+                  - { label: Amostra da cor, name: amostra, widget: color, required: false,
+                      hint: "A bolinha que o cliente clica. Se ficar vazia, aparece o nome escrito." }
+                  - { label: Foto nesta cor, name: foto, widget: image, required: false, choose_url: false,
+                      hint: "Opcional. Quando o cliente escolhe esta cor, o card mostra esta foto." }
+              - { label: Disponível no site, name: disponivel, widget: boolean, default: true,
+                  hint: "Desligue quando a peça esgotar: ela some do site sem ser apagada." }

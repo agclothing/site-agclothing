@@ -1,0 +1,9 @@
+# Site estático: não há etapa de build, publica a pasta como está.
+[build]
+  publish = "."
+
+# produtos.json sempre atualizado (o painel altera esse arquivo)
+[[headers]]
+  for = "/produtos.json"
+  [headers.values]
+    Cache-Control = "no-cache"

@@ -1,0 +1,134 @@
+{
+  "produtos": [
+    {
+      "nome": "Blusa Pontilhada",
+      "foto": "imagens/produtos/img-20261208-wa0095.jpg",
+      "descricao": "Produto de exemplo. Será trocado pelas peças reais.",
+      "preco": 44.5,
+      "categoria": "feminino",
+      "tamanhos": [
+        "P",
+        "M",
+        "G",
+        "GG",
+        "G1"
+      ],
+      "cores": [
+        {
+          "nome": "Preto",
+          "amostra": "#000000"
+        },
+        {
+          "nome": "Azul",
+          "amostra": "#0c70de"
+        },
+        {
+          "nome": "Marrom",
+          "amostra": "#8a6040"
+        },
+        {
+          "nome": "Vermelho",
+          "amostra": "#cb0505"
+        }
+      ],
+      "disponivel": true
+    },
+    {
+      "nome": "Blusa Algodão",
+      "foto": "",
+      "descricao": "Produto de exemplo. Será trocado pelas peças reais.",
+      "preco": 89.9,
+      "categoria": "feminino",
+      "tamanhos": [
+        "P",
+        "M",
+        "G",
+        "GG"
+      ],
+      "cores": [
+        {
+          "nome": "Off-white",
+          "amostra": "#F4F0E8",
+          "foto": ""
+        },
+        {
+          "nome": "Lilás",
+          "amostra": "#C9ADEE",
+          "foto": ""
+        },
+        {
+          "nome": "Preta",
+          "amostra": "#1E1A22",
+          "foto": ""
+        }
+      ],
+      "disponivel": true
+    },
+    {
+      "nome": "Camiseta Básica",
+      "foto": "",
+      "descricao": "Produto de exemplo. Será trocado pelas peças reais.",
+      "preco": 79.9,
+      "categoria": "masculino",
+      "tamanhos": [
+        "P",
+        "M",
+        "G",
+        "GG"
+      ],
+      "cores": [],
+      "disponivel": true
+    },
+    {
+      "nome": "Calça Alfaiataria",
+      "foto": "",
+      "descricao": "Produto de exemplo. Será trocado pelas peças reais.",
+      "preco": 259.9,
+      "categoria": "masculino",
+      "tamanhos": [
+        "38",
+        "40",
+        "42",
+        "44",
+        "46",
+        "48"
+      ],
+      "cores": [],
+      "disponivel": true
+    },
+    {
+      "nome": "Camiseta Infantil Estampada",
+      "foto": "",
+      "descricao": "Produto de exemplo. Será trocado pelas peças reais.",
+      "preco": 59.9,
+      "categoria": "infantil",
+      "tamanhos": [
+        "2",
+        "4",
+        "6",
+        "8",
+        "10",
+        "12"
+      ],
+      "cores": [],
+      "disponivel": true
+    },
+    {
+      "nome": "Vestido Infantil Lilás",
+      "foto": "",
+      "descricao": "Produto de exemplo. Será trocado pelas peças reais.",
+      "preco": 119.9,
+      "categoria": "infantil",
+      "tamanhos": [
+        "2",
+        "4",
+        "6",
+        "8",
+        "10",
+        "12"
+      ],
+      "cores": [],
+      "disponivel": true
+    }
+  ]
+}
