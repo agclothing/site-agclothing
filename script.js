@@ -156,6 +156,22 @@ painel.addEventListener("click",e=>{ // clique fora do painel fecha
   if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom) painel.close();
 });
 
+// Destaque do topo (nome e imagem da coleção), editado no painel em "Página inicial"
+fetch("site.json",{cache:"no-cache"})
+  .then(r=>r.ok?r.json():null)
+  .then(cfg=>{
+    if(!cfg) return;
+    const box=document.getElementById("destaque"), nome=document.getElementById("destaque-nome");
+    if(cfg.colecao_nome) nome.textContent=cfg.colecao_nome; else nome.remove();
+    if(cfg.colecao_imagem){
+      const img=document.createElement("img");
+      img.src=cfg.colecao_imagem; img.alt=cfg.colecao_nome||"Coleção em destaque";
+      img.onload=()=>{ box.querySelector("svg")?.remove(); box.classList.add("com-foto"); };
+      box.prepend(img);
+    }
+  })
+  .catch(()=>{});
+
 atualizarSacola();
 fetch("produtos.json",{cache:"no-cache"})
   .then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); })

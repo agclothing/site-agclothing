@@ -72,3 +72,18 @@ collections:
                       hint: "Opcional. Quando o cliente escolhe esta cor, o card mostra esta foto." }
               - { label: Disponível no site, name: disponivel, widget: boolean, default: true,
                   hint: "Desligue quando a peça esgotar: ela some do site sem ser apagada." }
+
+  - name: pagina
+    label: Página inicial
+    editor:
+      preview: false
+    files:
+      - name: destaque
+        label: Destaque do topo (coleção)
+        file: site.json
+        fields:
+          - { label: Nome da coleção, name: colecao_nome, widget: string, required: false,
+              hint: "Aparece no canto da imagem do topo. Ex.: Coleção inverno 2027. Vazio = some." }
+          - { label: Imagem da coleção, name: colecao_imagem, widget: image, required: false, choose_url: false,
+              media_folder: /imagens/destaque, public_folder: imagens/destaque,
+              hint: "Foto em pé (formato 4:5, ex.: 1080×1350). Vazio = mostra o desenho da camiseta." }
