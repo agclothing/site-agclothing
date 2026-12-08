@@ -130,3 +130,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 .total{display:flex;justify-content:space-between;font-size:1.2rem;margin:0}
 #pedir{text-align:center}
 .sacola-rodape small{color:var(--muted);text-align:center}
+
+/* Modo manutenção (ligado no painel) */
+html.verificando body{visibility:hidden}
+body.em-manutencao > header,body.em-manutencao > main,body.em-manutencao > footer{display:none}
+#manutencao{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:2rem 1.25rem;background:var(--lilac-soft)}
+#manutencao[hidden]{display:none}
+.manut-caixa{max-width:560px;text-align:center;background:var(--bg);border-radius:28px;padding:clamp(2rem,6vw,3.5rem);box-shadow:0 20px 60px rgb(42 22 56 / .08)}
+.manut-caixa .logo{display:inline-block;margin-bottom:1.5rem}
+.manut-caixa .logo i{height:64px}
+.manut-caixa h1{font-size:clamp(2.4rem,7vw,3.6rem);font-weight:800}
+.manut-caixa p{color:var(--muted);margin:1rem auto 1.8rem;max-width:40ch}
+.manut-acoes{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap}
+.manut-acoes .btn.ghost{margin-left:0}

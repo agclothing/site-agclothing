@@ -79,9 +79,13 @@ collections:
       preview: false
     files:
       - name: destaque
-        label: Destaque do topo (coleção)
+        label: Destaque do topo e manutenção
         file: site.json
         fields:
+          - { label: Site em manutenção, name: manutencao, widget: boolean, default: false,
+              hint: "Ligado = visitantes veem só a página 'Voltamos em breve'. Para conferir o site normal enquanto isso, abra o endereço com ?previa no final (ex.: agclothingrj.netlify.app/?previa)." }
+          - { label: Mensagem da manutenção, name: manutencao_mensagem, widget: text, required: false,
+              hint: "Texto abaixo de 'Voltamos em breve.' Ex.: Estamos de férias até 15/01!" }
           - { label: Nome da coleção, name: colecao_nome, widget: string, required: false,
               hint: "Aparece no canto da imagem do topo. Ex.: Coleção inverno 2027. Vazio = some." }
           - { label: Imagem da coleção, name: colecao_imagem, widget: image, required: false, choose_url: false,

@@ -156,11 +156,22 @@ painel.addEventListener("click",e=>{ // clique fora do painel fecha
   if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom) painel.close();
 });
 
-// Destaque do topo (nome e imagem da coleção), editado no painel em "Página inicial"
+// Configurações da página (painel > Página inicial): manutenção e destaque do topo.
+// Para ver o site normal com a manutenção ligada, abra o endereço com ?previa no final.
+const liberarPagina=()=>document.documentElement.classList.remove("verificando");
+setTimeout(liberarPagina,2500); // segurança: nunca deixa a página escondida
 fetch("site.json",{cache:"no-cache"})
   .then(r=>r.ok?r.json():null)
   .then(cfg=>{
     if(!cfg) return;
+    if(cfg.manutencao && !new URLSearchParams(location.search).has("previa")){
+      document.body.classList.add("em-manutencao");
+      document.getElementById("manutencao").hidden=false;
+      if(cfg.manutencao_mensagem) document.getElementById("manutencao-msg").textContent=cfg.manutencao_mensagem;
+      else document.getElementById("manutencao-msg").remove();
+      document.title="AG Clothing — Voltamos em breve";
+      return;
+    }
     const box=document.getElementById("destaque"), nome=document.getElementById("destaque-nome");
     if(cfg.colecao_nome) nome.textContent=cfg.colecao_nome; else nome.remove();
     if(cfg.colecao_imagem){
@@ -170,7 +181,8 @@ fetch("site.json",{cache:"no-cache"})
       box.prepend(img);
     }
   })
-  .catch(()=>{});
+  .catch(()=>{})
+  .finally(liberarPagina);
 
 atualizarSacola();
 fetch("produtos.json",{cache:"no-cache"})
