@@ -19,7 +19,7 @@ a{color:inherit}
 
 :focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 .wrap{max-width:1160px;margin:0 auto;padding:0 1.25rem}
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:#DCCBF2;border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.6rem 0}
 .logo{font:800 1.4rem "Bricolage Grotesque",sans-serif;text-decoration:none;letter-spacing:-.03em}
 nav{display:flex;gap:1.4rem;align-items:center}
