@@ -39,6 +39,15 @@ nav a:hover{text-decoration:underline;text-underline-offset:4px}
 .stack{position:relative;aspect-ratio:4/5;background:var(--brand);border-radius:28px 28px 120px 28px;overflow:hidden;display:grid;place-items:center}
 .stack svg{width:72%;color:#fff}
 .stack img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stack.carrossel img{opacity:0;transition:opacity .8s ease}
+.stack.carrossel img.ativa{opacity:1}
+.seta{position:absolute;top:50%;translate:0 -50%;z-index:2;width:2.6rem;height:2.6rem;border-radius:50%;border:0;background:rgb(255 255 255 / .85);color:var(--ink);font-size:1.7rem;line-height:1;padding-bottom:.15rem;cursor:pointer;opacity:.85;transition:opacity .2s}
+.seta:hover{opacity:1;background:#fff}
+.seta.ant{left:.8rem}.seta.prox{right:.8rem}
+.pontos{position:absolute;z-index:2;top:1rem;right:1rem;display:flex;gap:.45rem;background:rgb(255 255 255 / .7);padding:.4rem .55rem;border-radius:999px}
+.pontos button{width:.6rem;height:.6rem;border-radius:50%;border:0;padding:0;background:var(--line-strong);cursor:pointer}
+.pontos button[aria-current="true"]{background:var(--logo)}
+@media(prefers-reduced-motion:reduce){.stack.carrossel img{transition:none}}
 .stack.com-foto small{background:#fff;color:var(--ink);padding:.35rem .8rem;border-radius:999px;font-size:.9rem}
 .stack small{z-index:1;position:absolute;left:1.2rem;bottom:1.1rem;color:var(--on-brand);font-weight:500}
 @media(max-width:820px){.hero{grid-template-columns:1fr}.stack{aspect-ratio:5/4;border-radius:24px 24px 80px 24px}}

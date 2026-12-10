@@ -2,5 +2,7 @@
   "manutencao": false,
   "manutencao_mensagem": "Estamos preparando novidades para você. Enquanto isso, fale com a gente pelo WhatsApp ou acompanhe pelo Instagram.",
   "colecao_nome": "Novidades",
-  "colecao_imagem": "imagens/destaque/img-20261207-wa0022.jpg"
+  "colecao_imagens": [
+    "imagens/destaque/img-20261207-wa0022.jpg"
+  ]
 }

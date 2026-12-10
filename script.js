@@ -174,15 +174,62 @@ fetch("site.json",{cache:"no-cache"})
     }
     const box=document.getElementById("destaque"), nome=document.getElementById("destaque-nome");
     if(cfg.colecao_nome) nome.textContent=cfg.colecao_nome; else nome.remove();
-    if(cfg.colecao_imagem){
-      const img=document.createElement("img");
-      img.src=cfg.colecao_imagem; img.alt=cfg.colecao_nome||"Coleção em destaque";
-      img.onload=()=>{ box.querySelector("svg")?.remove(); box.classList.add("com-foto"); };
-      box.prepend(img);
-    }
+    // aceita a lista nova (colecao_imagens) e o campo antigo (colecao_imagem)
+    const fotos=(Array.isArray(cfg.colecao_imagens)?cfg.colecao_imagens:[cfg.colecao_imagem])
+      .map(f=>typeof f==="string"?f:f&&f.foto).filter(Boolean);
+    if(fotos.length) montarCarrossel(box,fotos,cfg.colecao_nome||"Coleção em destaque");
   })
   .catch(()=>{})
   .finally(liberarPagina);
+
+// Carrossel das fotos do topo: troca sozinho a cada 5 s, com setas, bolinhas e deslize no celular.
+function montarCarrossel(box,fotos,nome){
+  const imgs=fotos.map((src,i)=>{
+    const img=document.createElement("img");
+    img.src=src; img.alt=fotos.length>1?`${nome} — foto ${i+1} de ${fotos.length}`:nome;
+    if(i>0){ img.loading="lazy"; img.setAttribute("aria-hidden","true"); }
+    if(i===0) img.classList.add("ativa");
+    img.onerror=()=>img.remove();
+    return img;
+  });
+  imgs[0].onload=()=>{ box.querySelector("svg")?.remove(); box.classList.add("com-foto"); };
+  box.prepend(...imgs);
+  if(imgs.length<2) return;
+
+  let atual=0, timer=null;
+  const pontos=document.createElement("div"); pontos.className="pontos";
+  const bolinhas=imgs.map((_,i)=>{
+    const b=document.createElement("button");
+    b.type="button"; b.setAttribute("aria-label",`Ver foto ${i+1}`);
+    b.onclick=()=>{ ir(i); reiniciar(); };
+    pontos.append(b); return b;
+  });
+  const seta=(lado,txt,passo)=>{
+    const b=document.createElement("button");
+    b.type="button"; b.className="seta "+lado; b.setAttribute("aria-label",txt); b.textContent=lado==="ant"?"‹":"›";
+    b.onclick=()=>{ ir(atual+passo); reiniciar(); };
+    return b;
+  };
+  box.append(seta("ant","Foto anterior",-1),seta("prox","Próxima foto",1),pontos);
+  box.classList.add("carrossel");
+
+  function ir(n){
+    atual=(n+imgs.length)%imgs.length;
+    imgs.forEach((img,i)=>{ img.classList.toggle("ativa",i===atual); img.toggleAttribute("aria-hidden",i!==atual); if(i===atual) img.loading="eager"; });
+    bolinhas.forEach((b,i)=>b.setAttribute("aria-current",i===atual?"true":"false"));
+  }
+  const parado=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function reiniciar(){ clearInterval(timer); if(!parado) timer=setInterval(()=>{ if(!document.hidden) ir(atual+1); },5000); }
+  box.addEventListener("mouseenter",()=>clearInterval(timer));
+  box.addEventListener("mouseleave",reiniciar);
+  let x0=null;
+  box.addEventListener("touchstart",e=>{ x0=e.touches[0].clientX; },{passive:true});
+  box.addEventListener("touchend",e=>{
+    if(x0===null) return; const dx=e.changedTouches[0].clientX-x0; x0=null;
+    if(Math.abs(dx)>40){ ir(atual+(dx<0?1:-1)); reiniciar(); }
+  });
+  ir(0); reiniciar();
+}
 
 atualizarSacola();
 fetch("produtos.json",{cache:"no-cache"})
