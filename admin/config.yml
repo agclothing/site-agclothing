@@ -79,7 +79,7 @@ collections:
       preview: false
     files:
       - name: destaque
-        label: Destaque do topo e manutenção
+        label: Topo, rodapé e manutenção
         file: site.json
         fields:
           - { label: Site em manutenção, name: manutencao, widget: boolean, default: false,
@@ -96,3 +96,5 @@ collections:
             hint: "Fotos em pé (formato 4:5, ex.: 1080×1350). Com mais de uma, elas vão trocando sozinhas e o cliente pode passar com as setas. Arraste para mudar a ordem. Vazio = mostra o desenho da camiseta."
             field: { label: Foto, name: foto, widget: image, choose_url: false,
                      media_folder: /imagens/destaque, public_folder: imagens/destaque }
+          - { label: CNPJ, name: cnpj, widget: string, required: false,
+              hint: "Aparece no rodapé, abaixo do copyright. Ex.: 12.345.678/0001-90. Vazio = não aparece." }

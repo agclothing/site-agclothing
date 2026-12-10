@@ -172,6 +172,7 @@ fetch("site.json",{cache:"no-cache"})
       document.title="AG Clothing — Voltamos em breve";
       return;
     }
+    if(cfg.cnpj){ document.getElementById("cnpj").textContent=cfg.cnpj; document.getElementById("rodape-cnpj").hidden=false; }
     const box=document.getElementById("destaque"), nome=document.getElementById("destaque-nome");
     if(cfg.colecao_nome) nome.textContent=cfg.colecao_nome; else nome.remove();
     // aceita a lista nova (colecao_imagens) e o campo antigo (colecao_imagem)
