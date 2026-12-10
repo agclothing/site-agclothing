@@ -50,6 +50,8 @@ collections:
                   - { label: Feminino, value: feminino }
                   - { label: Masculino, value: masculino }
                   - { label: Infantil, value: infantil }
+                  - { label: Plus size feminino, value: plus-feminino }
+                  - { label: Plus size masculino, value: plus-masculino }
               - label: Tamanhos disponíveis
                 name: tamanhos
                 widget: list
