@@ -160,6 +160,38 @@ painel.addEventListener("click",e=>{ // clique fora do painel fecha
 // Para ver o site normal com a manutenção ligada, abra o endereço com ?previa no final.
 const liberarPagina=()=>document.documentElement.classList.remove("verificando");
 setTimeout(liberarPagina,2500); // segurança: nunca deixa a página escondida
+// Textos do site (painel > Textos do site). Se o arquivo falhar, ficam os textos do HTML.
+function aplicarTextos(t){
+  if(!t) return;
+  const pegar=chave=>chave.split(".").reduce((o,k)=>o&&o[k],t);
+  document.querySelectorAll("[data-texto]").forEach(el=>{
+    const v=pegar(el.dataset.texto);
+    if(typeof v==="string"&&v.trim()) el.textContent=v.trim();
+  });
+  const insta=t.contato&&t.contato.instagram_texto;
+  if(insta&&insta.trim()){ // deixa o @perfil em negrito
+    const p=document.getElementById("insta-texto"); p.textContent="";
+    insta.trim().split(/(@[\w.]+[\w])/).forEach((parte,i)=>{
+      if(i%2){ const b=document.createElement("strong"); b.textContent=parte; p.append(b); } else p.append(parte);
+    });
+  }
+  const itens=t.diferenciais&&t.diferenciais.itens;
+  if(Array.isArray(itens)&&itens.length){
+    const ul=document.getElementById("diferenciais-lista"); ul.innerHTML="";
+    itens.filter(i=>i&&(i.titulo||i.texto)).forEach(i=>{
+      const li=document.createElement("li"), s=document.createElement("strong"), sp=document.createElement("span");
+      s.textContent=i.titulo||""; sp.textContent=i.texto||""; li.append(s,sp); ul.append(li);
+    });
+  }
+  const end=t.contato&&t.contato.endereco&&t.contato.endereco.trim();
+  if(end){
+    const q=encodeURIComponent(end);
+    document.getElementById("mapa").src=`https://www.google.com/maps?q=${q}&output=embed`;
+    document.getElementById("como-chegar").href=`https://www.google.com/maps/search/?api=1&query=${q}`;
+  }
+}
+const textosProntos=fetch("textos.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(aplicarTextos).catch(()=>{});
+
 fetch("site.json",{cache:"no-cache"})
   .then(r=>r.ok?r.json():null)
   .then(cfg=>{
@@ -181,6 +213,7 @@ fetch("site.json",{cache:"no-cache"})
     if(fotos.length) montarCarrossel(box,fotos,cfg.colecao_nome||"Coleção em destaque");
   })
   .catch(()=>{})
+  .then(()=>textosProntos)
   .finally(liberarPagina);
 
 // Carrossel das fotos do topo: troca sozinho a cada 5 s, com setas, bolinhas e deslize no celular.

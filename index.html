@@ -33,10 +33,10 @@
 <main id="topo">
   <div class="wrap hero">
     <div class="hero-texto">
-      <h1>Moda para toda a família.</h1>
-      <p>Looks femininos, masculinos e infantis em um só lugar, com qualidade e preço justo.</p>
-      <a class="btn" href="#colecao">Ver coleção</a>
-      <a class="btn ghost" href="#contato">Falar no WhatsApp</a>
+      <h1 data-texto="topo.titulo">Moda para toda a família.</h1>
+      <p data-texto="topo.subtitulo">Looks femininos, masculinos e infantis em um só lugar, com qualidade e preço justo.</p>
+      <a class="btn" href="#colecao" data-texto="topo.botao_colecao">Ver coleção</a>
+      <a class="btn ghost" href="#contato" data-texto="topo.botao_whatsapp">Falar no WhatsApp</a>
     </div>
     <div class="stack" id="destaque">
       <svg viewBox="0 0 64 60" aria-hidden="true"><use href="#tee"/></svg>
@@ -47,8 +47,8 @@
   <section id="colecao">
     <div class="wrap">
       <div class="head">
-        <h2>Coleção</h2>
-        <p>Escolha uma categoria, adicione à sacola e envie o pedido pelo WhatsApp.</p>
+        <h2 data-texto="colecao.titulo">Coleção</h2>
+        <p data-texto="colecao.subtitulo">Escolha uma categoria, adicione à sacola e envie o pedido pelo WhatsApp.</p>
       </div>
       <div class="cats" role="group" aria-label="Filtrar por categoria">
         <button type="button" data-cat="todas" aria-pressed="true">Todas</button>
@@ -62,8 +62,8 @@
 
   <section class="why" id="diferenciais">
     <div class="wrap">
-      <h2>A família toda se veste aqui.</h2>
-      <ul>
+      <h2 data-texto="diferenciais.titulo">A família toda se veste aqui.</h2>
+      <ul id="diferenciais-lista">
         <li><strong>Feminino, masculino e infantil</strong><span>Looks para todas as idades em um só lugar, do dia a dia às ocasiões especiais.</span></li>
         <li><strong>Atendimento de perto</strong><span>Tire dúvidas de tamanho e caimento direto com a loja pelo WhatsApp antes de fechar o pedido.</span></li>
         <li><strong>Loja física em São Gonçalo</strong><span>Venha provar as peças pessoalmente no Galo Branco.</span></li>
@@ -74,22 +74,25 @@
   <section id="contato">
     <div class="wrap contact">
       <div class="box">
-        <h3>Atendimento pelo WhatsApp</h3>
-        <p>Segunda a sexta, das 9h30 às 18h30.<br>Sábado, das 9h30 às 13h.<br>Domingo, das 9h30 às 12h.<br>Tire dúvidas de tamanho, disponibilidade e entrega.</p>
-        <a class="btn" href="https://wa.me/5521999394999" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+        <h3 data-texto="contato.whatsapp_titulo">Atendimento pelo WhatsApp</h3>
+        <p class="linhas" data-texto="contato.whatsapp_texto">Segunda a sexta, das 9h30 às 18h30.
+Sábado, das 9h30 às 13h.
+Domingo, das 9h30 às 12h.
+Tire dúvidas de tamanho, disponibilidade e entrega.</p>
+        <a class="btn" href="https://wa.me/5521999394999" target="_blank" rel="noopener" data-texto="contato.whatsapp_botao">Chamar no WhatsApp</a>
       </div>
       <div class="box insta">
-        <h3><svg class="ig" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>Siga no Instagram</h3>
-        <p>Lançamentos, novidades e looks do dia em <strong>@_agclothing_</strong>.</p>
-        <a class="btn" href="https://instagram.com/_agclothing_" target="_blank" rel="noopener">Seguir no Instagram</a>
+        <h3><svg class="ig" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg><span data-texto="contato.instagram_titulo">Siga no Instagram</span></h3>
+        <p id="insta-texto">Lançamentos, novidades e looks do dia em <strong>@_agclothing_</strong>.</p>
+        <a class="btn" href="https://instagram.com/_agclothing_" target="_blank" rel="noopener" data-texto="contato.instagram_botao">Seguir no Instagram</a>
       </div>
       <div class="box loja">
-        <h3>Visite a loja</h3>
-        <p>Estrada Boqueirão Pequeno, 2642, loja 5, Galo Branco, São Gonçalo, RJ, CEP 24421-250.</p>
+        <h3 data-texto="contato.loja_titulo">Visite a loja</h3>
+        <p data-texto="contato.endereco">Estrada Boqueirão Pequeno, 2642, loja 5, Galo Branco, São Gonçalo, RJ, CEP 24421-250</p>
         <div class="mapa">
-          <iframe src="https://www.google.com/maps?q=Estrada%20Boqueir%C3%A3o%20Pequeno%2C%202642%2C%20loja%205%2C%20Galo%20Branco%2C%20S%C3%A3o%20Gon%C3%A7alo%2C%20RJ%2C%2024421-250&amp;output=embed" title="Mapa com a localização da loja AG Clothing" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          <iframe id="mapa" src="https://www.google.com/maps?q=Estrada%20Boqueir%C3%A3o%20Pequeno%2C%202642%2C%20loja%205%2C%20Galo%20Branco%2C%20S%C3%A3o%20Gon%C3%A7alo%2C%20RJ%2C%2024421-250&amp;output=embed" title="Mapa com a localização da loja AG Clothing" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
         </div>
-        <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Estrada%20Boqueir%C3%A3o%20Pequeno%2C%202642%2C%20loja%205%2C%20Galo%20Branco%2C%20S%C3%A3o%20Gon%C3%A7alo%2C%20RJ%2C%2024421-250" target="_blank" rel="noopener">Como chegar</a>
+        <a class="btn ghost" id="como-chegar" href="https://www.google.com/maps/search/?api=1&amp;query=Estrada%20Boqueir%C3%A3o%20Pequeno%2C%202642%2C%20loja%205%2C%20Galo%20Branco%2C%20S%C3%A3o%20Gon%C3%A7alo%2C%20RJ%2C%2024421-250" target="_blank" rel="noopener">Como chegar</a>
       </div>
     </div>
   </section>
@@ -97,8 +100,8 @@
 
 <footer>
   <div class="wrap">
-    <span>© 2026 Reobote SoulTech. Todos os direitos reservados.<span id="rodape-cnpj" hidden><br>CNPJ: <span id="cnpj"></span></span></span>
-    <span>Estrada Boqueirão Pequeno, 2642, loja 5, Galo Branco, São Gonçalo, RJ, CEP 24421-250</span>
+    <span><span data-texto="rodape.copyright">© 2026 Reobote SoulTech. Todos os direitos reservados.</span><span id="rodape-cnpj" hidden><br>CNPJ: <span id="cnpj"></span></span></span>
+    <span data-texto="contato.endereco">Estrada Boqueirão Pequeno, 2642, loja 5, Galo Branco, São Gonçalo, RJ, CEP 24421-250</span>
     <a href="https://instagram.com/_agclothing_" target="_blank" rel="noopener">@_agclothing_ no Instagram</a>
   </div>
 </footer>

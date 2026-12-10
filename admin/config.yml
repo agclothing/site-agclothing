@@ -98,3 +98,61 @@ collections:
                      media_folder: /imagens/destaque, public_folder: imagens/destaque }
           - { label: CNPJ, name: cnpj, widget: string, required: false,
               hint: "Aparece no rodapé, abaixo do copyright. Ex.: 12.345.678/0001-90. Vazio = não aparece." }
+      - name: textos
+        label: Textos do site
+        file: textos.json
+        fields:
+          - label: Topo da página
+            name: topo
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Título grande, name: titulo, widget: string }
+              - { label: Texto abaixo do título, name: subtitulo, widget: text }
+              - { label: Botão roxo, name: botao_colecao, widget: string, hint: "Leva para a coleção." }
+              - { label: Botão contornado, name: botao_whatsapp, widget: string, hint: "Leva para o contato." }
+          - label: Coleção
+            name: colecao
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Título, name: titulo, widget: string }
+              - { label: Texto ao lado do título, name: subtitulo, widget: text }
+          - label: Faixa lilás (por que a AG Clothing)
+            name: diferenciais
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Título, name: titulo, widget: string }
+              - label: Itens
+                name: itens
+                widget: list
+                label_singular: item
+                summary: "{{fields.titulo}}"
+                hint: "Arraste para mudar a ordem."
+                fields:
+                  - { label: Título do item, name: titulo, widget: string }
+                  - { label: Texto do item, name: texto, widget: text }
+          - label: Contato
+            name: contato
+            widget: object
+            collapsed: true
+            fields:
+              - { label: "WhatsApp: título", name: whatsapp_titulo, widget: string }
+              - { label: "WhatsApp: texto (horários)", name: whatsapp_texto, widget: text,
+                  hint: "Cada linha aqui vira uma linha no site." }
+              - { label: "WhatsApp: botão", name: whatsapp_botao, widget: string }
+              - { label: "Instagram: título", name: instagram_titulo, widget: string }
+              - { label: "Instagram: texto", name: instagram_texto, widget: text,
+                  hint: "O @perfil escrito aqui aparece em negrito." }
+              - { label: "Instagram: botão", name: instagram_botao, widget: string }
+              - { label: "Loja: título", name: loja_titulo, widget: string }
+              - { label: Endereço da loja, name: endereco, widget: string,
+                  hint: "Aparece no contato e no rodapé, e muda o mapa e o botão 'Como chegar'." }
+          - label: Rodapé
+            name: rodape
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Copyright, name: copyright, widget: string,
+                  hint: "O CNPJ fica em Topo, rodapé e manutenção." }

@@ -1,0 +1,42 @@
+{
+  "topo": {
+    "titulo": "Moda para toda a família.",
+    "subtitulo": "Looks femininos, masculinos e infantis em um só lugar, com qualidade e preço justo.",
+    "botao_colecao": "Ver coleção",
+    "botao_whatsapp": "Falar no WhatsApp"
+  },
+  "colecao": {
+    "titulo": "Coleção",
+    "subtitulo": "Escolha uma categoria, adicione à sacola e envie o pedido pelo WhatsApp."
+  },
+  "diferenciais": {
+    "titulo": "A família toda se veste aqui.",
+    "itens": [
+      {
+        "titulo": "Feminino, masculino e infantil",
+        "texto": "Looks para todas as idades em um só lugar, do dia a dia às ocasiões especiais."
+      },
+      {
+        "titulo": "Atendimento de perto",
+        "texto": "Tire dúvidas de tamanho e caimento direto com a loja pelo WhatsApp antes de fechar o pedido."
+      },
+      {
+        "titulo": "Loja física em São Gonçalo",
+        "texto": "Venha provar as peças pessoalmente no Galo Branco."
+      }
+    ]
+  },
+  "contato": {
+    "whatsapp_titulo": "Atendimento pelo WhatsApp",
+    "whatsapp_texto": "Segunda a sexta, das 9h30 às 18h30.\nSábado, das 9h30 às 13h.\nDomingo, das 9h30 às 12h.\nTire dúvidas de tamanho, disponibilidade e entrega.",
+    "whatsapp_botao": "Chamar no WhatsApp",
+    "instagram_titulo": "Siga no Instagram",
+    "instagram_texto": "Lançamentos, novidades e looks do dia em @_agclothing_.",
+    "instagram_botao": "Seguir no Instagram",
+    "loja_titulo": "Visite a loja",
+    "endereco": "Estrada Boqueirão Pequeno, 2642, loja 5, Galo Branco, São Gonçalo, RJ, CEP 24421-250"
+  },
+  "rodape": {
+    "copyright": "© 2026 Reobote SoulTech. Todos os direitos reservados."
+  }
+}
