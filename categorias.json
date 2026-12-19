@@ -1,9 +1,25 @@
 {
   "categorias": [
-    { "nome": "Feminino" },
-    { "nome": "Masculino" },
-    { "nome": "Infantil" },
-    { "nome": "Plus size feminino" },
-    { "nome": "Plus size masculino" }
+    {
+      "nome": "Feminino"
+    },
+    {
+      "nome": "Acessórios fem."
+    },
+    {
+      "nome": "Masculino"
+    },
+    {
+      "nome": "Acessórios masc."
+    },
+    {
+      "nome": "Infantil"
+    },
+    {
+      "nome": "Plus size feminino"
+    },
+    {
+      "nome": "Plus size masculino"
+    }
   ]
 }
