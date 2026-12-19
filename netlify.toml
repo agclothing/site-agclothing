@@ -1,6 +1,9 @@
 # Site estático: não há etapa de build, publica a pasta como está.
 [build]
   publish = "."
+  # Não publica (e não gasta créditos) quando a mudança é só de dados ou fotos do painel:
+  # o site lê esses arquivos direto do GitHub. Mudanças de código continuam publicando.
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ':(exclude)*.json' ':(exclude)imagens/'"
 
 # produtos.json sempre atualizado (o painel altera esse arquivo)
 [[headers]]

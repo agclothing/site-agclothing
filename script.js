@@ -9,25 +9,40 @@ const vazia=document.getElementById("vazia"), rodape=document.getElementById("ro
 const totalEl=document.getElementById("total"), pedir=document.getElementById("pedir");
 const brl=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 
+// Os dados (produtos, categorias, textos, topo) são lidos direto do GitHub, onde o painel
+// salva: assim o que se publica no painel aparece no site sem nova publicação na Netlify
+// (pode levar até ~5 min por causa do cache do GitHub). Se o GitHub falhar, usa a cópia
+// publicada no site. No computador (localhost) usa sempre os arquivos locais.
+const GITHUB=/^(localhost|127\.0\.0\.1|)$/.test(location.hostname)?"":"https://raw.githubusercontent.com/agclothing/site-agclothing/main/";
+function lerDados(arquivo){
+  const local=()=>fetch(arquivo,{cache:"no-cache"}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); });
+  if(!GITHUB) return local();
+  return fetch(GITHUB+arquivo,{cache:"no-cache"})
+    .then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); })
+    .catch(local);
+}
+
 // Link do Google Drive -> endereço que funciona como imagem (o arquivo precisa estar
 // compartilhado como "Qualquer pessoa com o link"). Outros links ficam como estão.
 function driveId(src){
   const m=String(src||"").match(/(?:drive|docs)\.google\.com\/.*?(?:\/d\/|[?&]id=)([\w-]{20,})/);
   return m&&m[1];
 }
-function linkImagem(src){
+// Endereços possíveis de uma foto, na ordem de tentativa.
+function enderecosImagem(src){
   const id=driveId(src);
-  return id?`https://lh3.googleusercontent.com/d/${id}=w1600`:src;
+  if(id) return [`https://lh3.googleusercontent.com/d/${id}=w1600`,`https://drive.google.com/thumbnail?id=${id}&sz=w1600`];
+  // Foto enviada pelo painel (caminho do site): se ainda não estiver publicada, busca no GitHub.
+  if(GITHUB&&src&&!/^(https?:|data:|\/\/)/.test(src)) return [src,GITHUB+src.replace(/^\//,"")];
+  return [src];
 }
-// Coloca a foto na <img>; se o primeiro endereço do Drive falhar, tenta o outro.
+// Coloca a foto na <img>, tentando o próximo endereço se um falhar.
 function carregarImagem(img,src,falhou){
-  const id=driveId(src);
-  img.onerror=()=>{
-    if(id&&!img.dataset.tentou){ img.dataset.tentou="1"; img.src=`https://drive.google.com/thumbnail?id=${id}&sz=w1600`; }
-    else if(falhou) falhou();
-  };
+  const lista=enderecosImagem(src);
+  let i=0;
+  img.onerror=()=>{ if(++i<lista.length) img.src=lista[i]; else if(falhou) falhou(); };
   img.referrerPolicy="no-referrer";
-  img.src=linkImagem(src);
+  img.src=lista[0];
 }
 
 // Categorias: o mesmo nome escrito com ou sem acento/maiúscula conta como igual.
@@ -179,8 +194,7 @@ cats.addEventListener("click",e=>{
   catAtual=b.dataset.cat;
   if(carregou) render(catAtual);
 });
-const categoriasProntas=fetch("categorias.json",{cache:"no-cache"})
-  .then(r=>r.ok?r.json():null)
+const categoriasProntas=lerDados("categorias.json")
   .then(d=>{
     const lista=(d&&Array.isArray(d.categorias)?d.categorias:[])
       .map(c=>(typeof c==="string"?c:c&&c.nome||"").trim()).filter(n=>n&&chaveCat(n)!=="todas");
@@ -235,10 +249,9 @@ function aplicarTextos(t){
     document.getElementById("como-chegar").href=`https://www.google.com/maps/search/?api=1&query=${q}`;
   }
 }
-const textosProntos=fetch("textos.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(aplicarTextos).catch(()=>{});
+const textosProntos=lerDados("textos.json").then(aplicarTextos).catch(()=>{});
 
-fetch("site.json",{cache:"no-cache"})
-  .then(r=>r.ok?r.json():null)
+lerDados("site.json")
   .then(cfg=>{
     if(!cfg) return;
     if(cfg.manutencao && !new URLSearchParams(location.search).has("previa")){
@@ -311,8 +324,7 @@ function montarCarrossel(box,fotos,nome){
 }
 
 atualizarSacola();
-fetch("produtos.json",{cache:"no-cache"})
-  .then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); })
+lerDados("produtos.json")
   .then(dados=>{
     produtos=(dados.produtos||[]).filter(p=>p.disponivel!==false);
     carregou=true;
