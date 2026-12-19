@@ -5,7 +5,7 @@
       "foto": "imagens/produtos/img-20261208-wa0095.jpg",
       "descricao": "Produto de exemplo. Será trocado pelas peças reais.",
       "preco": 44.5,
-      "categoria": "feminino",
+      "categoria": "Feminino",
       "tamanhos": [
         "P",
         "M",
@@ -38,7 +38,7 @@
       "foto": "",
       "descricao": "Produto de exemplo. Será trocado pelas peças reais.",
       "preco": 89.9,
-      "categoria": "feminino",
+      "categoria": "Feminino",
       "tamanhos": [
         "P",
         "M",
@@ -69,7 +69,7 @@
       "foto": "",
       "descricao": "Produto de exemplo. Será trocado pelas peças reais.",
       "preco": 79.9,
-      "categoria": "masculino",
+      "categoria": "Masculino",
       "tamanhos": [
         "P",
         "M",
@@ -84,7 +84,7 @@
       "foto": "",
       "descricao": "Produto de exemplo. Será trocado pelas peças reais.",
       "preco": 259.9,
-      "categoria": "masculino",
+      "categoria": "Masculino",
       "tamanhos": [
         "38",
         "40",
@@ -101,7 +101,7 @@
       "foto": "",
       "descricao": "Produto de exemplo. Será trocado pelas peças reais.",
       "preco": 59.9,
-      "categoria": "infantil",
+      "categoria": "Infantil",
       "tamanhos": [
         "2",
         "4",
@@ -118,7 +118,7 @@
       "foto": "",
       "descricao": "Produto de exemplo. Será trocado pelas peças reais.",
       "preco": 119.9,
-      "categoria": "infantil",
+      "categoria": "Infantil",
       "tamanhos": [
         "2",
         "4",

@@ -1,0 +1,9 @@
+{
+  "categorias": [
+    { "nome": "Feminino" },
+    { "nome": "Masculino" },
+    { "nome": "Infantil" },
+    { "nome": "Plus size feminino" },
+    { "nome": "Plus size masculino" }
+  ]
+}

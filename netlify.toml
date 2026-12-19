@@ -7,3 +7,8 @@
   for = "/produtos.json"
   [headers.values]
     Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/categorias.json"
+  [headers.values]
+    Cache-Control = "no-cache"

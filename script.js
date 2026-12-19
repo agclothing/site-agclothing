@@ -9,6 +9,30 @@ const vazia=document.getElementById("vazia"), rodape=document.getElementById("ro
 const totalEl=document.getElementById("total"), pedir=document.getElementById("pedir");
 const brl=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 
+// Link do Google Drive -> endereço que funciona como imagem (o arquivo precisa estar
+// compartilhado como "Qualquer pessoa com o link"). Outros links ficam como estão.
+function driveId(src){
+  const m=String(src||"").match(/(?:drive|docs)\.google\.com\/.*?(?:\/d\/|[?&]id=)([\w-]{20,})/);
+  return m&&m[1];
+}
+function linkImagem(src){
+  const id=driveId(src);
+  return id?`https://lh3.googleusercontent.com/d/${id}=w1600`:src;
+}
+// Coloca a foto na <img>; se o primeiro endereço do Drive falhar, tenta o outro.
+function carregarImagem(img,src,falhou){
+  const id=driveId(src);
+  img.onerror=()=>{
+    if(id&&!img.dataset.tentou){ img.dataset.tentou="1"; img.src=`https://drive.google.com/thumbnail?id=${id}&sz=w1600`; }
+    else if(falhou) falhou();
+  };
+  img.referrerPolicy="no-referrer";
+  img.src=linkImagem(src);
+}
+
+// Categorias: o mesmo nome escrito com ou sem acento/maiúscula conta como igual.
+const chaveCat=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
+
 // Peça sem foto: mostra um desenho conforme o nome (vestido, calça ou camiseta).
 function icone(nome){
   const n=nome.toLowerCase();
@@ -66,7 +90,7 @@ function atualizarSacola(){
 
 function render(cat){
   grid.innerHTML="";
-  const visiveis=produtos.filter(x=>cat==="todas"||x.categoria===cat);
+  const visiveis=produtos.filter(x=>cat==="todas"||chaveCat(x.categoria)===chaveCat(cat));
   if(!visiveis.length){ grid.innerHTML=`<p class="sem-produtos">Novidades em breve nesta categoria.</p>`; return; }
   visiveis.forEach((x,idx)=>{
     const el=document.createElement("article");
@@ -82,7 +106,8 @@ function render(cat){
       if(src){
         thumb.innerHTML="";
         const img=document.createElement("img");
-        img.src=src; img.alt=alt; img.loading="lazy";
+        img.alt=alt; img.loading="lazy";
+        carregarImagem(img,src);
         thumb.appendChild(img);
       } else {
         const ic=icone(x.nome);
@@ -144,10 +169,30 @@ function render(cat){
   });
 }
 
-document.querySelectorAll(".cats button").forEach(b=>b.addEventListener("click",()=>{
-  document.querySelectorAll(".cats button").forEach(o=>o.setAttribute("aria-pressed",o===b));
-  render(b.dataset.cat);
-}));
+// Botões de filtro: vêm de categorias.json (painel > Catálogo > Botões de categoria).
+// Se o arquivo falhar, ficam os botões escritos no HTML.
+const cats=document.querySelector(".cats");
+let catAtual="todas", carregou=false;
+cats.addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b) return;
+  cats.querySelectorAll("button").forEach(o=>o.setAttribute("aria-pressed",o===b));
+  catAtual=b.dataset.cat;
+  if(carregou) render(catAtual);
+});
+const categoriasProntas=fetch("categorias.json",{cache:"no-cache"})
+  .then(r=>r.ok?r.json():null)
+  .then(d=>{
+    const lista=(d&&Array.isArray(d.categorias)?d.categorias:[])
+      .map(c=>(typeof c==="string"?c:c&&c.nome||"").trim()).filter(n=>n&&chaveCat(n)!=="todas");
+    if(!lista.length) return;
+    cats.querySelectorAll("button:not([data-cat='todas'])").forEach(b=>b.remove());
+    lista.forEach(nome=>{
+      const b=document.createElement("button");
+      b.type="button"; b.dataset.cat=nome; b.textContent=nome; b.setAttribute("aria-pressed","false");
+      cats.append(b);
+    });
+  })
+  .catch(()=>{});
 
 bag.addEventListener("click",()=>painel.showModal());
 document.getElementById("fechar").addEventListener("click",()=>painel.close());
@@ -220,13 +265,13 @@ fetch("site.json",{cache:"no-cache"})
 function montarCarrossel(box,fotos,nome){
   const imgs=fotos.map((src,i)=>{
     const img=document.createElement("img");
-    img.src=src; img.alt=fotos.length>1?`${nome} — foto ${i+1} de ${fotos.length}`:nome;
+    img.alt=fotos.length>1?`${nome} — foto ${i+1} de ${fotos.length}`:nome;
     if(i>0){ img.loading="lazy"; img.setAttribute("aria-hidden","true"); }
     if(i===0) img.classList.add("ativa");
-    img.onerror=()=>img.remove();
+    img.onload=()=>{ box.querySelector("svg")?.remove(); box.classList.add("com-foto"); };
+    carregarImagem(img,src,()=>img.remove());
     return img;
   });
-  imgs[0].onload=()=>{ box.querySelector("svg")?.remove(); box.classList.add("com-foto"); };
   box.prepend(...imgs);
   if(imgs.length<2) return;
 
@@ -270,7 +315,8 @@ fetch("produtos.json",{cache:"no-cache"})
   .then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); })
   .then(dados=>{
     produtos=(dados.produtos||[]).filter(p=>p.disponivel!==false);
-    render("todas");
+    carregou=true;
+    render(catAtual);
   })
   .catch(()=>{
     grid.innerHTML=`<p class="sem-produtos">Não foi possível carregar a coleção agora. Fale com a gente pelo WhatsApp.</p>`;

@@ -38,20 +38,21 @@ collections:
             summary: "{{fields.nome}} · {{fields.categoria}} · R$ {{fields.preco}}"
             fields:
               - { label: Nome da peça, name: nome, widget: string }
-              - { label: Foto, name: foto, widget: image, required: false, choose_url: false,
-                  hint: "Foto em pé (formato 4:5, ex.: 1080×1350) fica melhor no site." }
+              - { label: Foto, name: foto, widget: image, required: false, choose_url: true,
+                  hint: "Envie a foto ou use 'Inserir pelo link' (link do Google Drive funciona: compartilhe como 'Qualquer pessoa com o link'). Foto em pé (4:5, ex.: 1080×1350) fica melhor." }
               - { label: Descrição, name: descricao, widget: text, required: false,
                   hint: "Até 2 linhas aparecem no card. Ex.: tecido, modelagem, cor." }
               - { label: Preço (R$), name: preco, widget: number, value_type: float, min: 0, step: 0.1 }
               - label: Categoria
                 name: categoria
-                widget: select
-                options:
-                  - { label: Feminino, value: feminino }
-                  - { label: Masculino, value: masculino }
-                  - { label: Infantil, value: infantil }
-                  - { label: Plus size feminino, value: plus-feminino }
-                  - { label: Plus size masculino, value: plus-masculino }
+                widget: relation
+                collection: catalogo
+                file: categorias
+                search_fields: ["categorias.*.nome"]
+                value_field: "categorias.*.nome"
+                display_fields: ["categorias.*.nome"]
+                options_length: 100
+                hint: "As opções vêm de Catálogo > Botões de categoria."
               - label: Tamanhos disponíveis
                 name: tamanhos
                 widget: list
@@ -70,10 +71,22 @@ collections:
                   - { label: Nome da cor, name: nome, widget: string, hint: "Ex.: Lilás, Off-white, Preto" }
                   - { label: Amostra da cor, name: amostra, widget: color, required: false,
                       hint: "A bolinha que o cliente clica. Se ficar vazia, aparece o nome escrito." }
-                  - { label: Foto nesta cor, name: foto, widget: image, required: false, choose_url: false,
-                      hint: "Opcional. Quando o cliente escolhe esta cor, o card mostra esta foto." }
+                  - { label: Foto nesta cor, name: foto, widget: image, required: false, choose_url: true,
+                      hint: "Opcional. Quando o cliente escolhe esta cor, o card mostra esta foto. Aceita link do Google Drive." }
               - { label: Disponível no site, name: disponivel, widget: boolean, default: true,
                   hint: "Desligue quando a peça esgotar: ela some do site sem ser apagada." }
+      - name: categorias
+        label: Botões de categoria
+        file: categorias.json
+        fields:
+          - label: Categorias
+            name: categorias
+            label_singular: categoria
+            widget: list
+            summary: "{{fields.nome}}"
+            hint: "Cada item vira um botão de filtro na coleção (o botão 'Todas' é fixo). Arraste para mudar a ordem; apague para tirar o botão do site. Se mudar o nome de uma categoria, escolha de novo a categoria nas peças dela."
+            fields:
+              - { label: Nome do botão, name: nome, widget: string, hint: "Ex.: Feminino, Moda praia, Acessórios" }
 
   - name: pagina
     label: Página inicial
@@ -95,8 +108,8 @@ collections:
             widget: list
             label_singular: foto
             required: false
-            hint: "Fotos em pé (formato 4:5, ex.: 1080×1350). Com mais de uma, elas vão trocando sozinhas e o cliente pode passar com as setas. Arraste para mudar a ordem. Vazio = mostra o desenho da camiseta."
-            field: { label: Foto, name: foto, widget: image, choose_url: false,
+            hint: "Fotos em pé (formato 4:5, ex.: 1080×1350). Com mais de uma, elas vão trocando sozinhas e o cliente pode passar com as setas. Arraste para mudar a ordem. Aceita link do Google Drive (compartilhado como 'Qualquer pessoa com o link'). Vazio = mostra o desenho da camiseta."
+            field: { label: Foto, name: foto, widget: image, choose_url: true,
                      media_folder: /imagens/destaque, public_folder: imagens/destaque }
           - { label: CNPJ, name: cnpj, widget: string, required: false,
               hint: "Aparece no rodapé, abaixo do copyright. Ex.: 12.345.678/0001-90. Vazio = não aparece." }
