@@ -1,133 +1,60 @@
 {
   "produtos": [
     {
-      "nome": "Blusa Pontilhada",
-      "foto": "imagens/produtos/img-20261208-wa0095.jpg",
+      "nome": "Boné Brasil destroyed",
+      "foto": "https://drive.google.com/file/d/1Pxx6amDUpk_kKyWVLssf7nitF3MjkOmZ/view?usp=drive_link",
       "descricao": "Produto de exemplo. Será trocado pelas peças reais.",
-      "preco": 44.5,
-      "categoria": "Feminino",
-      "tamanhos": [
-        "P",
-        "M",
-        "G",
-        "GG",
-        "G1"
-      ],
+      "preco": 0.1,
+      "categoria": "Acessórios masc.",
+      "tamanhos": [],
       "cores": [
         {
           "nome": "Preto",
-          "amostra": "#000000"
+          "amostra": "#000000",
+          "foto": "https://drive.google.com/file/d/1p3rivg7tr-R25iGEm8i4psgrn_-T8gDc/view?usp=drive_link"
+        },
+        {
+          "nome": "Amarelo",
+          "amostra": "#e1ce23",
+          "foto": "https://drive.google.com/file/d/1Pxx6amDUpk_kKyWVLssf7nitF3MjkOmZ/view?usp=drive_link"
+        }
+      ],
+      "disponivel": true
+    },
+    {
+      "nome": "Boné do Brasil",
+      "foto": "https://drive.google.com/file/d/10L4IzoR_gLHzVgZZLIdAipxhlscTU6pi/view?usp=drive_link",
+      "descricao": "Produto de exemplo. Será trocado pelas peças reais.",
+      "preco": 10,
+      "categoria": "Acessórios masc.",
+      "tamanhos": [],
+      "cores": [
+        {
+          "nome": "Amarelo",
+          "amostra": "#e8d81c",
+          "foto": "https://drive.google.com/file/d/10L4IzoR_gLHzVgZZLIdAipxhlscTU6pi/view?usp=drive_link"
         },
         {
           "nome": "Azul",
-          "amostra": "#0c70de"
+          "amostra": "#1518ef",
+          "foto": "https://drive.google.com/file/d/1u-9eqOkIhmyWnSxttc19fgTqRd2XSus2/view?usp=drive_link"
         },
         {
-          "nome": "Marrom",
-          "amostra": "#8a6040"
+          "nome": "Azul marinho",
+          "amostra": "#1d0b9a",
+          "foto": "https://drive.google.com/file/d/1qFgSoq6_yRsaz9keH3G9pHOXuWJqxRuc/view?usp=drive_link"
         },
         {
-          "nome": "Vermelho",
-          "amostra": "#cb0505"
+          "nome": "Verde",
+          "amostra": "#095e13",
+          "foto": "https://drive.google.com/file/d/1YtE9_-XMLlsHEnFGuVO6tADDiArDLulU/view?usp=drive_link"
+        },
+        {
+          "nome": "Preto",
+          "amostra": "#000000",
+          "foto": "https://drive.google.com/file/d/1Tt0fr0Pl4gI7xZmRnQXj-pX-yOuZbmOy/view?usp=drive_link"
         }
       ],
-      "disponivel": true
-    },
-    {
-      "nome": "Blusa Algodão",
-      "foto": "",
-      "descricao": "Produto de exemplo. Será trocado pelas peças reais.",
-      "preco": 89.9,
-      "categoria": "Feminino",
-      "tamanhos": [
-        "P",
-        "M",
-        "G",
-        "GG"
-      ],
-      "cores": [
-        {
-          "nome": "Off-white",
-          "amostra": "#F4F0E8",
-          "foto": ""
-        },
-        {
-          "nome": "Lilás",
-          "amostra": "#C9ADEE",
-          "foto": ""
-        },
-        {
-          "nome": "Preta",
-          "amostra": "#1E1A22",
-          "foto": ""
-        }
-      ],
-      "disponivel": true
-    },
-    {
-      "nome": "Camiseta Básica",
-      "foto": "",
-      "descricao": "Produto de exemplo. Será trocado pelas peças reais.",
-      "preco": 79.9,
-      "categoria": "Masculino",
-      "tamanhos": [
-        "P",
-        "M",
-        "G",
-        "GG"
-      ],
-      "cores": [],
-      "disponivel": true
-    },
-    {
-      "nome": "Calça Alfaiataria",
-      "foto": "",
-      "descricao": "Produto de exemplo. Será trocado pelas peças reais.",
-      "preco": 259.9,
-      "categoria": "Masculino",
-      "tamanhos": [
-        "38",
-        "40",
-        "42",
-        "44",
-        "46",
-        "48"
-      ],
-      "cores": [],
-      "disponivel": true
-    },
-    {
-      "nome": "Camiseta Infantil Estampada",
-      "foto": "",
-      "descricao": "Produto de exemplo. Será trocado pelas peças reais.",
-      "preco": 59.9,
-      "categoria": "Infantil",
-      "tamanhos": [
-        "2",
-        "4",
-        "6",
-        "8",
-        "10",
-        "12"
-      ],
-      "cores": [],
-      "disponivel": true
-    },
-    {
-      "nome": "Vestido Infantil Lilás",
-      "foto": "",
-      "descricao": "Produto de exemplo. Será trocado pelas peças reais.",
-      "preco": 119.9,
-      "categoria": "Infantil",
-      "tamanhos": [
-        "2",
-        "4",
-        "6",
-        "8",
-        "10",
-        "12"
-      ],
-      "cores": [],
       "disponivel": true
     }
   ]
